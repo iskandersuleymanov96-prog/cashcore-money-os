@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, exportToCSV } from "@/lib/utils";
 import { EXPENSE_CATEGORIES, EXPENSE_TYPES, type ExpenseCategory, type ExpenseType } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Plus, Trash2, TrendingDown, BarChart3, Inbox } from "lucide-react";
+import { Plus, Trash2, TrendingDown, BarChart3, Inbox, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -69,6 +69,10 @@ export default function ExpensesPage() {
           <h1 className="text-2xl font-bold tracking-tight">Expenses</h1>
           <p className="text-muted-foreground text-sm mt-0.5">Track spending and classify by type</p>
         </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(expenses.map(({ id, ...rest }) => rest), "expenses.csv")}>
+            <Download className="w-4 h-4 mr-1.5" /> Export
+          </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
             <Plus className="w-4 h-4 mr-1.5" /> Add Expense
@@ -114,6 +118,7 @@ export default function ExpensesPage() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

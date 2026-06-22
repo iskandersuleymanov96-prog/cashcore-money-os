@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, exportToCSV } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Plus, Trash2, Target, Calendar, Inbox } from "lucide-react";
+import { Plus, Trash2, Target, Calendar, Inbox, Download } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function GoalsPage() {
@@ -44,6 +44,10 @@ export default function GoalsPage() {
           <h1 className="text-2xl font-bold tracking-tight">Goals</h1>
           <p className="text-muted-foreground text-sm mt-0.5">Set targets and track progress</p>
         </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(goals.map(({ id, ...rest }) => rest), "goals.csv")}>
+            <Download className="w-4 h-4 mr-1.5" /> Export
+          </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
             <Plus className="w-4 h-4 mr-1.5" /> New Goal
@@ -73,6 +77,7 @@ export default function GoalsPage() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {goals.length > 0 && (

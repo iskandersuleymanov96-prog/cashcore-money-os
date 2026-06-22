@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
+import { exportToCSV } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Plus, Trash2, CheckSquare, Flame, Clock, Inbox } from "lucide-react";
+import { Plus, Trash2, CheckSquare, Flame, Clock, Inbox, Download } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function DailyActionsPage() {
@@ -53,6 +54,10 @@ export default function DailyActionsPage() {
           <h1 className="text-2xl font-bold tracking-tight">Daily Actions</h1>
           <p className="text-muted-foreground text-sm mt-0.5">Execute actions that grow your capital</p>
         </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(dailyActions.map(({ id, ...rest }) => rest), "daily-actions.csv")}>
+            <Download className="w-4 h-4 mr-1.5" /> Export
+          </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
             <Plus className="w-4 h-4 mr-1.5" /> Add Action
@@ -85,6 +90,7 @@ export default function DailyActionsPage() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-3">

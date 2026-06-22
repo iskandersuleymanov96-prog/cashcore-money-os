@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "@/lib/store";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, exportToCSV } from "@/lib/utils";
 import { INCOME_CATEGORIES, INCOME_STATUSES, type IncomeCategory, type IncomeStatus } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Plus, Trash2, TrendingUp, Inbox } from "lucide-react";
+import { Plus, Trash2, TrendingUp, Inbox, Download } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function IncomePage() {
@@ -61,6 +61,10 @@ export default function IncomePage() {
           <h1 className="text-2xl font-bold tracking-tight">Income</h1>
           <p className="text-muted-foreground text-sm mt-0.5">Track and manage all income sources</p>
         </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(incomes.map(({ id, ...rest }) => rest), "income.csv")}>
+            <Download className="w-4 h-4 mr-1.5" /> Export
+          </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
             <Plus className="w-4 h-4 mr-1.5" /> Add Income
@@ -116,6 +120,7 @@ export default function IncomePage() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
