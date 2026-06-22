@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CashCore — Personal Money OS
+
+A comprehensive financial management system for tracking capital, setting goals, modeling scenarios, and growing income.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion
+- **Backend**: Supabase (PostgreSQL, Auth, Realtime)
+- **Charts**: Recharts
+- **Forms**: React Hook Form + Zod
+- **State**: Zustand
+- **Deployment**: Vercel
+
+## Features
+
+- **Dashboard** — Overview of capital, income, expenses, net result, and goal progress
+- **Income Tracker** — Track income by category with status management
+- **Expense Tracker** — Categorize expenses as Asset / Liability / Neutral with analytics
+- **Financial Goals** — Set targets, track progress, manage deadlines
+- **Compound Interest Calculator** — Model wealth growth with projections
+- **Scenario Builder** — Model different income scenarios with probability
+- **Daily Money Actions** — Track daily actions that grow capital
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.local.example .env.local
+# Fill in Supabase credentials
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `supabase/schema.sql` in your Supabase SQL Editor to create all required tables with Row Level Security.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+Built as a scalable SaaS foundation ready for:
+- Subscriptions & billing
+- AI Financial Coach
+- AI Scenario Generator
+- Telegram Bot integration
+- Mobile App
+- Premium version
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
