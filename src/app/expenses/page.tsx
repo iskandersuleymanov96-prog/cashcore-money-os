@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, Trash2, TrendingDown, BarChart3 } from "lucide-react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { Plus, Trash2, TrendingDown, BarChart3, Inbox } from "lucide-react";
 import { motion } from "framer-motion";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -20,6 +21,7 @@ const COLORS = ["#22C55E", "#D4AF37", "#3B82F6", "#A855F7", "#EC4899", "#EF4444"
 export default function ExpensesPage() {
   const { expenses, addExpense, removeExpense } = useStore();
   const [open, setOpen] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [form, setForm] = useState({
     title: "",
     amount: "",
@@ -64,31 +66,31 @@ export default function ExpensesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Expense Tracker</h1>
-          <p className="text-muted-foreground text-sm mt-1">Track spending and classify by type</p>
+          <h1 className="text-2xl font-bold tracking-tight">Expenses</h1>
+          <p className="text-muted-foreground text-sm mt-0.5">Track spending and classify by type</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
-              <Plus className="w-4 h-4 mr-2" /> Add Expense
+            <Plus className="w-4 h-4 mr-1.5" /> Add Expense
           </DialogTrigger>
-          <DialogContent className="bg-card border-border">
+          <DialogContent className="bg-card border-border sm:max-w-md">
             <DialogHeader><DialogTitle>Add Expense</DialogTitle></DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label>Title</Label>
                 <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Groceries" className="bg-secondary border-border" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label>Amount (€)</Label>
-                  <Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="0" className="bg-secondary border-border" />
+                  <Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="0" className="bg-secondary border-border font-mono" />
                 </div>
                 <div className="space-y-2">
                   <Label>Date</Label>
                   <Input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="bg-secondary border-border" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label>Category</Label>
                   <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v as ExpenseCategory })}>
@@ -114,36 +116,27 @@ export default function ExpensesPage() {
         </Dialog>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="glass-card border-border/50">
-            <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground">Total</CardTitle></CardHeader>
-            <CardContent><div className="text-xl font-bold text-destructive">{formatCurrency(totalExpenses)}</div></CardContent>
-          </Card>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <Card className="glass-card border-border/50">
-            <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground">Assets</CardTitle></CardHeader>
-            <CardContent><div className="text-xl font-bold text-primary">{formatCurrency(totalAssets)}</div></CardContent>
-          </Card>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Card className="glass-card border-border/50">
-            <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground">Liabilities</CardTitle></CardHeader>
-            <CardContent><div className="text-xl font-bold text-destructive">{formatCurrency(totalLiabilities)}</div></CardContent>
-          </Card>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <Card className="glass-card border-border/50">
-            <CardHeader className="pb-2"><CardTitle className="text-xs text-muted-foreground">Neutral</CardTitle></CardHeader>
-            <CardContent><div className="text-xl font-bold text-muted-foreground">{formatCurrency(totalNeutral)}</div></CardContent>
-          </Card>
-        </motion.div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          { label: "Total", value: totalExpenses, color: "text-destructive" },
+          { label: "Assets", value: totalAssets, color: "text-primary" },
+          { label: "Liabilities", value: totalLiabilities, color: "text-destructive" },
+          { label: "Neutral", value: totalNeutral, color: "text-muted-foreground" },
+        ].map((stat, i) => (
+          <motion.div key={stat.label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+            <Card className="glass-card border-border/50">
+              <CardContent className="pt-3 pb-3 px-4">
+                <div className="text-[11px] text-muted-foreground mb-1">{stat.label}</div>
+                <div className={`text-xl font-bold font-mono tabular-nums ${stat.color}`}>{formatCurrency(stat.value)}</div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="glass-card border-border/50 lg:col-span-1">
-          <CardHeader><CardTitle className="text-sm font-medium flex items-center gap-2"><BarChart3 className="w-4 h-4 text-gold" /> Breakdown</CardTitle></CardHeader>
+        <Card className="glass-card border-border/50">
+          <CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><BarChart3 className="w-4 h-4 text-gold" /> Breakdown</CardTitle></CardHeader>
           <CardContent>
             <div className="h-[200px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -152,16 +145,16 @@ export default function ExpensesPage() {
                     {pieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", color: "#F5F5F5" }}
+                    contentStyle={{ backgroundColor: "#18181b", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", color: "#F5F5F5", fontSize: "12px", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
                     formatter={(value) => formatCurrency(Number(value))}
                   />
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="flex flex-wrap gap-2 mt-2">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2">
               {pieData.map((d, i) => (
-                <div key={d.name} className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
+                <div key={d.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                   {d.name}
                 </div>
               ))}
@@ -170,34 +163,56 @@ export default function ExpensesPage() {
         </Card>
 
         <Card className="glass-card border-border/50 lg:col-span-2">
-          <CardHeader><CardTitle className="text-sm font-medium flex items-center gap-2"><TrendingDown className="w-4 h-4 text-destructive" /> All Expenses</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><TrendingDown className="w-4 h-4 text-destructive" /> All Expenses</CardTitle></CardHeader>
           <CardContent>
-            <div className="space-y-2">
-              {expenses.length === 0 && <p className="text-muted-foreground text-sm">No expenses yet.</p>}
-              {expenses.map((expense) => {
-                const typeInfo = EXPENSE_TYPES.find((t) => t.value === expense.expense_type);
-                return (
-                  <div key={expense.id} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-sm truncate">{expense.title}</span>
-                        <Badge variant="outline" className="text-xs" style={{ color: typeInfo?.color, borderColor: typeInfo?.color }}>{typeInfo?.label}</Badge>
+            {expenses.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-12 text-center">
+                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-3">
+                  <Inbox className="w-6 h-6 text-muted-foreground" />
+                </div>
+                <p className="text-sm font-medium mb-1">No expenses yet</p>
+                <p className="text-xs text-muted-foreground">Add your first expense to start tracking</p>
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                {expenses.map((expense) => {
+                  const typeInfo = EXPENSE_TYPES.find((t) => t.value === expense.expense_type);
+                  return (
+                    <div key={expense.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-secondary/50 transition-colors group">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-sm truncate">{expense.title}</span>
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 border" style={{ color: typeInfo?.color, borderColor: `${typeInfo?.color}30` }}>
+                            {typeInfo?.label}
+                          </Badge>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{EXPENSE_CATEGORIES.find((c) => c.value === expense.category)?.label} · {expense.date}</span>
                       </div>
-                      <span className="text-xs text-muted-foreground">{EXPENSE_CATEGORIES.find((c) => c.value === expense.category)?.label} · {expense.date}</span>
+                      <div className="flex items-center gap-3 ml-4">
+                        <span className="font-semibold text-destructive font-mono tabular-nums">-{formatCurrency(expense.amount)}</span>
+                        <Button variant="ghost" size="icon" className="w-7 h-7 text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setDeleteId(expense.id)}>
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3 ml-4">
-                      <span className="font-semibold text-destructive">-{formatCurrency(expense.amount)}</span>
-                      <Button variant="ghost" size="icon" className="w-8 h-8 text-muted-foreground hover:text-destructive" onClick={() => removeExpense(expense.id)}>
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
+
+      <ConfirmDialog
+        open={!!deleteId}
+        onOpenChange={() => setDeleteId(null)}
+        title="Delete expense?"
+        description="This action cannot be undone."
+        onConfirm={() => {
+          if (deleteId) removeExpense(deleteId);
+          setDeleteId(null);
+        }}
+      />
     </div>
   );
 }
