@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CashCore — Personal Money OS",
+  title: "CashCore — Money OS",
   description: "System for managing capital, financial goals, money scenarios, and income growth.",
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2322C55E'/><text x='50' y='68' font-size='55' font-weight='bold' text-anchor='middle' fill='%23090909'>$</text></svg>",

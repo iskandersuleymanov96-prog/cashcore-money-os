@@ -25,7 +25,7 @@ export function ConfirmDialog({ open, onOpenChange, title, description, onConfir
         </DialogHeader>
         <div className="flex gap-3 mt-2">
           <Button variant="outline" className="flex-1 border-border" onClick={() => onOpenChange(false)}>
-            Cancel
+            Отмена
           </Button>
           <Button
             variant="destructive"
@@ -35,7 +35,7 @@ export function ConfirmDialog({ open, onOpenChange, title, description, onConfir
               onOpenChange(false);
             }}
           >
-            Delete
+            Удалить
           </Button>
         </div>
       </DialogContent>

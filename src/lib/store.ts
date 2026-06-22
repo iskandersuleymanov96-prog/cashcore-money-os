@@ -7,6 +7,7 @@ import type {
   Scenario,
   DailyAction,
   Settings,
+  MoneyMapItem,
 } from "./types";
 
 interface AppState {
@@ -15,6 +16,7 @@ interface AppState {
   goals: Goal[];
   scenarios: Scenario[];
   dailyActions: DailyAction[];
+  moneyMapItems: MoneyMapItem[];
   settings: Settings;
 
   addIncome: (income: Omit<Income, "id" | "user_id" | "created_at">) => void;
@@ -29,6 +31,8 @@ interface AppState {
   toggleDailyAction: (id: string) => void;
   addDailyAction: (action: Omit<DailyAction, "id" | "user_id" | "created_at">) => void;
   removeDailyAction: (id: string) => void;
+  addMoneyMapItem: (item: Omit<MoneyMapItem, 'id'>) => void;
+  removeMoneyMapItem: (id: string) => void;
 }
 
 const generateId = () => Math.random().toString(36).substring(2, 15);
@@ -91,6 +95,26 @@ const mockDailyActions: DailyAction[] = [
   { id: generateId(), user_id: "1", title: "Create 1 piece of content", category: "content", completed: false, date: thisMonth + "-" + now.getDate(), created_at: new Date().toISOString() },
 ];
 
+const mockMoneyMapItems: MoneyMapItem[] = [
+  { id: generateId(), category: 'cash', title: 'Checking Account', amount: 4200, currency: '€', description: 'Main operating account' },
+  { id: generateId(), category: 'cash', title: 'Savings Buffer', amount: 2800, currency: '€', description: 'Emergency cash reserve' },
+  { id: generateId(), category: 'income', title: 'Client Projects', amount: 4500, currency: '€', description: 'Active client work' },
+  { id: generateId(), category: 'income', title: 'Consulting', amount: 1200, currency: '€', description: 'AI consulting sessions' },
+  { id: generateId(), category: 'income', title: 'SaaS Revenue', amount: 350, currency: '€', description: 'Monthly subscriptions' },
+  { id: generateId(), category: 'expenses', title: 'Rent', amount: 1200, currency: '€', description: 'Monthly housing' },
+  { id: generateId(), category: 'expenses', title: 'Groceries', amount: 350, currency: '€', description: 'Food and supplies' },
+  { id: generateId(), category: 'expenses', title: 'Subscriptions', amount: 165, currency: '€', description: 'Software and tools' },
+  { id: generateId(), category: 'assets', title: 'Laptop & Monitor', amount: 3200, currency: '€', description: 'Work equipment' },
+  { id: generateId(), category: 'assets', title: 'Investment Portfolio', amount: 12000, currency: '€', description: 'Diversified investments' },
+  { id: generateId(), category: 'assets', title: 'Intellectual Property', amount: 5000, currency: '€', description: 'Courses and templates' },
+  { id: generateId(), category: 'liabilities', title: 'Credit Line', amount: 1500, currency: '€', description: 'Business credit line' },
+  { id: generateId(), category: 'goals', title: 'Emergency Fund', amount: 6500, currency: '€', description: '65% of target' },
+  { id: generateId(), category: 'goals', title: 'New Laptop Fund', amount: 1800, currency: '€', description: '60% of target' },
+  { id: generateId(), category: 'growth_actions', title: 'Cold Outreach', amount: 10, currency: 'pcs', description: 'Daily outreach emails' },
+  { id: generateId(), category: 'growth_actions', title: 'Content Creation', amount: 2, currency: 'pcs', description: 'LinkedIn posts per week' },
+  { id: generateId(), category: 'growth_actions', title: 'Client Follow-ups', amount: 3, currency: 'pcs', description: 'Weekly follow-ups' },
+];
+
 export const useStore = create<AppState>()(
   persist(
     (set) => ({
@@ -99,6 +123,7 @@ export const useStore = create<AppState>()(
       goals: mockGoals,
       scenarios: mockScenarios,
       dailyActions: mockDailyActions,
+      moneyMapItems: mockMoneyMapItems,
       settings: { id: "1", user_id: "1", default_currency: "€", monthly_income_target: 8000, created_at: new Date().toISOString() },
 
       addIncome: (income) =>
@@ -138,6 +163,12 @@ export const useStore = create<AppState>()(
           dailyActions: [...s.dailyActions, { ...action, id: generateId(), user_id: "1", created_at: new Date().toISOString() }],
         })),
       removeDailyAction: (id) => set((s) => ({ dailyActions: s.dailyActions.filter((a) => a.id !== id) })),
+
+      addMoneyMapItem: (item) =>
+        set((s) => ({
+          moneyMapItems: [...s.moneyMapItems, { ...item, id: generateId() }],
+        })),
+      removeMoneyMapItem: (id) => set((s) => ({ moneyMapItems: s.moneyMapItems.filter((i) => i.id !== id) })),
     }),
     { name: "cashcore-store" }
   )

@@ -20,20 +20,20 @@ export default function CalculatorPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Compound Interest Calculator</h1>
-        <p className="text-muted-foreground text-sm mt-1">Visualize your wealth growth over time</p>
+        <h1 className="text-2xl font-bold tracking-tight">Калькулятор роста</h1>
+        <p className="text-muted-foreground text-sm mt-1">Визуализируйте рост вашего капитала</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="glass-card border-border/50">
           <CardHeader>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <CalcIcon className="w-4 h-4 text-gold" /> Parameters
+              <CalcIcon className="w-4 h-4 text-gold" /> Параметры
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Start Capital (€)</Label>
+              <Label>Начальный капитал (€)</Label>
               <Input
                 type="number"
                 value={principal}
@@ -42,7 +42,7 @@ export default function CalculatorPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Monthly Contribution (€)</Label>
+              <Label>Ежемесячное пополнение (€)</Label>
               <Input
                 type="number"
                 value={monthly}
@@ -51,7 +51,7 @@ export default function CalculatorPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Annual Rate (%)</Label>
+              <Label>Годовая ставка (%)</Label>
               <Input
                 type="number"
                 value={rate}
@@ -60,7 +60,7 @@ export default function CalculatorPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Years</Label>
+              <Label>Лет</Label>
               <Input
                 type="number"
                 value={years}
@@ -78,7 +78,7 @@ export default function CalculatorPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-2 mb-1">
                     <DollarSign className="w-4 h-4 text-primary" />
-                    <span className="text-xs text-muted-foreground">Total Amount</span>
+                    <span className="text-xs text-muted-foreground">Итоговая сумма</span>
                   </div>
                   <div className="text-3xl font-bold text-gradient-green">{formatCurrency(result.total)}</div>
                 </CardContent>
@@ -89,7 +89,7 @@ export default function CalculatorPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-2 mb-1">
                     <TrendingUp className="w-4 h-4 text-gold" />
-                    <span className="text-xs text-muted-foreground">Interest Profit</span>
+                    <span className="text-xs text-muted-foreground">Прибыль</span>
                   </div>
                   <div className="text-3xl font-bold text-gradient-gold">{formatCurrency(result.profit)}</div>
                 </CardContent>
@@ -99,7 +99,7 @@ export default function CalculatorPage() {
 
           <Card className="glass-card border-border/50">
             <CardHeader>
-              <CardTitle className="text-sm font-medium">Growth Projection</CardTitle>
+              <CardTitle className="text-sm font-medium">Прогноз роста</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[320px]">
@@ -147,12 +147,12 @@ export default function CalculatorPage() {
           </Card>
 
           <Card className="glass-card border-border/50">
-            <CardHeader><CardTitle className="text-sm font-medium">Year by Year</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-sm font-medium">По годам</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                 {result.data.map((d) => (
                   <div key={d.year} className="text-center p-3 rounded-lg bg-secondary/50">
-                    <div className="text-xs text-muted-foreground mb-1">Year {d.year}</div>
+                    <div className="text-xs text-muted-foreground mb-1">Год {d.year}</div>
                     <div className="text-sm font-semibold">{formatCurrency(d.amount)}</div>
                   </div>
                 ))}

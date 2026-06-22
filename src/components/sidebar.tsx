@@ -15,31 +15,33 @@ import {
   Search,
   Bell,
   MoreHorizontal,
+  Map,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
 const navGroups = [
   {
-    label: "Overview",
+    label: "Обзор",
     items: [
-      { href: "/", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/", label: "Главная", icon: LayoutDashboard },
     ],
   },
   {
-    label: "Tracking",
+    label: "Трекинг",
     items: [
-      { href: "/income", label: "Income", icon: TrendingUp },
-      { href: "/expenses", label: "Expenses", icon: TrendingDown },
-      { href: "/goals", label: "Goals", icon: Target },
+      { href: "/income", label: "Доходы", icon: TrendingUp },
+      { href: "/expenses", label: "Расходы", icon: TrendingDown },
+      { href: "/goals", label: "Цели", icon: Target },
+      { href: "/money-map", label: "Money Map", icon: Map },
     ],
   },
   {
-    label: "Tools",
+    label: "Инструменты",
     items: [
-      { href: "/calculator", label: "Calculator", icon: Calculator },
-      { href: "/scenarios", label: "Scenarios", icon: GitBranch },
-      { href: "/daily", label: "Daily Actions", icon: CheckSquare },
+      { href: "/calculator", label: "Калькулятор роста", icon: Calculator },
+      { href: "/scenarios", label: "Сценарии", icon: GitBranch },
+      { href: "/daily", label: "Money Actions", icon: CheckSquare },
     ],
   },
 ];

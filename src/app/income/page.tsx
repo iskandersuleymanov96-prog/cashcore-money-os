@@ -58,8 +58,8 @@ export default function IncomePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Income</h1>
-          <p className="text-muted-foreground text-sm mt-0.5">Track and manage all income sources</p>
+          <h1 className="text-2xl font-bold tracking-tight">Доходы</h1>
+          <p className="text-muted-foreground text-sm mt-0.5">Управляйте всеми источниками дохода</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(incomes.map(({ id, ...rest }) => rest), "income.csv")}>
@@ -67,30 +67,30 @@ export default function IncomePage() {
           </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
-            <Plus className="w-4 h-4 mr-1.5" /> Add Income
+            <Plus className="w-4 h-4 mr-1.5" /> Добавить доход
           </DialogTrigger>
           <DialogContent className="bg-card border-border sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Add Income</DialogTitle>
+              <DialogTitle>Добавить доход</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label>Title</Label>
+                <Label>Название</Label>
                 <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Client project" className="bg-secondary border-border" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label>Amount (€)</Label>
+                  <Label>Сумма (€)</Label>
                   <Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="0" className="bg-secondary border-border font-mono" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Date</Label>
+                  <Label>Дата</Label>
                   <Input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="bg-secondary border-border" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label>Category</Label>
+                  <Label>Категория</Label>
                   <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v as IncomeCategory })}>
                     <SelectTrigger className="bg-secondary border-border"><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-card border-border">
@@ -101,7 +101,7 @@ export default function IncomePage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Status</Label>
+                  <Label>Статус</Label>
                   <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as IncomeStatus })}>
                     <SelectTrigger className="bg-secondary border-border"><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-card border-border">
@@ -113,10 +113,10 @@ export default function IncomePage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Description (optional)</Label>
+                <Label>Описание (опционально)</Label>
                 <Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Details..." className="bg-secondary border-border" />
               </div>
-              <Button type="submit" className="w-full bg-primary text-primary-foreground">Add Income</Button>
+              <Button type="submit" className="w-full bg-primary text-primary-foreground">Добавить доход</Button>
             </form>
           </DialogContent>
         </Dialog>
@@ -127,7 +127,7 @@ export default function IncomePage() {
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
           <Card className="glass-card border-border/50">
             <CardContent className="pt-3 pb-3 px-4">
-              <div className="text-[11px] text-muted-foreground mb-1">Received</div>
+              <div className="text-[11px] text-muted-foreground mb-1">Получено</div>
               <div className="text-xl font-bold text-primary font-mono tabular-nums">{formatCurrency(totalReceived)}</div>
             </CardContent>
           </Card>
@@ -135,7 +135,7 @@ export default function IncomePage() {
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <Card className="glass-card border-border/50">
             <CardContent className="pt-3 pb-3 px-4">
-              <div className="text-[11px] text-muted-foreground mb-1">Expected</div>
+              <div className="text-[11px] text-muted-foreground mb-1">Ожидается</div>
               <div className="text-xl font-bold text-chart-3 font-mono tabular-nums">{formatCurrency(totalExpected)}</div>
             </CardContent>
           </Card>
@@ -143,7 +143,7 @@ export default function IncomePage() {
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="glass-card border-border/50">
             <CardContent className="pt-3 pb-3 px-4">
-              <div className="text-[11px] text-muted-foreground mb-1">Overdue</div>
+              <div className="text-[11px] text-muted-foreground mb-1">Просрочено</div>
               <div className="text-xl font-bold text-destructive font-mono tabular-nums">{formatCurrency(totalOverdue)}</div>
             </CardContent>
           </Card>
@@ -153,7 +153,7 @@ export default function IncomePage() {
       <Card className="glass-card border-border/50">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-primary" /> All Income
+            <TrendingUp className="w-4 h-4 text-primary" /> Все доходы
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -162,8 +162,8 @@ export default function IncomePage() {
               <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-3">
                 <Inbox className="w-6 h-6 text-muted-foreground" />
               </div>
-              <p className="text-sm font-medium mb-1">No income records</p>
-              <p className="text-xs text-muted-foreground">Add your first income to start tracking</p>
+              <p className="text-sm font-medium mb-1">Нет записей о доходах</p>
+              <p className="text-xs text-muted-foreground">Добавьте первый доход для начала</p>
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -201,8 +201,8 @@ export default function IncomePage() {
       <ConfirmDialog
         open={!!deleteId}
         onOpenChange={() => setDeleteId(null)}
-        title="Delete income?"
-        description="This action cannot be undone."
+        title="Удалить доход?"
+        description="Это действие необратимо."
         onConfirm={() => {
           if (deleteId) removeIncome(deleteId);
           setDeleteId(null);

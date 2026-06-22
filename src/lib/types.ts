@@ -97,15 +97,15 @@ export interface Settings {
 }
 
 export const INCOME_CATEGORIES: { value: IncomeCategory; label: string }[] = [
-  { value: "clients", label: "Clients" },
-  { value: "consulting", label: "Consulting" },
-  { value: "ai_services", label: "AI Services" },
-  { value: "music", label: "Music" },
-  { value: "content", label: "Content" },
-  { value: "investments", label: "Investments" },
-  { value: "freelance", label: "Freelance" },
-  { value: "business", label: "Business" },
-  { value: "other", label: "Other" },
+  { value: "clients", label: "Клиенты" },
+  { value: "consulting", label: "Консалтинг" },
+  { value: "ai_services", label: "AI Услуги" },
+  { value: "music", label: "Музыка" },
+  { value: "content", label: "Контент" },
+  { value: "investments", label: "Инвестиции" },
+  { value: "freelance", label: "Фриланс" },
+  { value: "business", label: "Бизнес" },
+  { value: "other", label: "Другое" },
 ];
 
 export const EXPENSE_CATEGORIES: { value: ExpenseCategory; label: string }[] = [
@@ -128,7 +128,48 @@ export const EXPENSE_TYPES: { value: ExpenseType; label: string; color: string }
 ];
 
 export const INCOME_STATUSES: { value: IncomeStatus; label: string; color: string }[] = [
-  { value: "expected", label: "Expected", color: "#3B82F6" },
-  { value: "received", label: "Received", color: "#22C55E" },
-  { value: "overdue", label: "Overdue", color: "#EF4444" },
+  { value: "expected", label: "Ожидается", color: "#3B82F6" },
+  { value: "received", label: "Получено", color: "#22C55E" },
+  { value: "overdue", label: "Просрочено", color: "#EF4444" },
 ];
+
+export interface MoneyMapItem {
+  id: string;
+  category: 'cash' | 'income' | 'expenses' | 'assets' | 'liabilities' | 'goals' | 'growth_actions';
+  title: string;
+  amount: number;
+  currency: string;
+  description?: string;
+}
+
+export interface ClientMathData {
+  incomeGoal: number;
+  averageCheck: number;
+  conversionRate: number;
+  leadsNeeded: number;
+  callsNeeded: number;
+  clientsNeeded: number;
+}
+
+export type ScenarioTemplate = 'quick_money' | 'medium_income' | 'subscription' | 'high_ticket' | 'investment' | 'debt_relief';
+
+export const MONEY_MAP_CATEGORIES: { value: MoneyMapItem['category']; label: string; icon: string; color: string }[] = [
+  { value: 'cash', label: 'Cash', icon: 'Banknote', color: '#22C55E' },
+  { value: 'income', label: 'Income', icon: 'TrendingUp', color: '#22C55E' },
+  { value: 'expenses', label: 'Expenses', icon: 'TrendingDown', color: '#EF4444' },
+  { value: 'assets', label: 'Assets', icon: 'Gem', color: '#D4AF37' },
+  { value: 'liabilities', label: 'Liabilities', icon: 'AlertTriangle', color: '#EF4444' },
+  { value: 'goals', label: 'Goals', icon: 'Target', color: '#3B82F6' },
+  { value: 'growth_actions', label: 'Growth Actions', icon: 'Rocket', color: '#A855F7' },
+];
+
+export const SCENARIO_TEMPLATES: { value: ScenarioTemplate; label: string; description: string }[] = [
+  { value: 'quick_money', label: 'Quick Money', description: 'Fast cash generation' },
+  { value: 'medium_income', label: 'Medium Income', description: 'Stable mid-range income' },
+  { value: 'subscription', label: 'Subscription Model', description: 'Recurring revenue' },
+  { value: 'high_ticket', label: 'High-Ticket Clients', description: 'Premium client work' },
+  { value: 'investment', label: 'Investment', description: 'Capital growth' },
+  { value: 'debt_relief', label: 'Debt Relief', description: 'Reduce liabilities' },
+];
+
+export type MoneyStatus = "growth" | "normal" | "risk" | "chaos";

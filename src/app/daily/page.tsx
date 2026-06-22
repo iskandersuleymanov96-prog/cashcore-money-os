@@ -40,19 +40,19 @@ export default function DailyActionsPage() {
   const completionRate = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
 
   const categories = [
-    { value: "business", label: "Business", color: "#22C55E" },
-    { value: "content", label: "Content", color: "#D4AF37" },
-    { value: "finance", label: "Finance", color: "#3B82F6" },
-    { value: "marketing", label: "Marketing", color: "#A855F7" },
-    { value: "personal", label: "Personal", color: "#EC4899" },
+    { value: "business", label: "Бизнес", color: "#22C55E" },
+    { value: "content", label: "Контент", color: "#D4AF37" },
+    { value: "finance", label: "Финансы", color: "#3B82F6" },
+    { value: "marketing", label: "Маркетинг", color: "#A855F7" },
+    { value: "personal", label: "Личное", color: "#EC4899" },
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Daily Actions</h1>
-          <p className="text-muted-foreground text-sm mt-0.5">Execute actions that grow your capital</p>
+          <h1 className="text-2xl font-bold tracking-tight">Money Actions</h1>
+          <p className="text-muted-foreground text-sm mt-0.5">Действия, которые растят ваш капитал</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" className="border-border" onClick={() => exportToCSV(dailyActions.map(({ id, ...rest }) => rest), "daily-actions.csv")}>
@@ -60,17 +60,17 @@ export default function DailyActionsPage() {
           </Button>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button className="bg-primary text-primary-foreground hover:bg-primary/90" />}>
-            <Plus className="w-4 h-4 mr-1.5" /> Add Action
+            <Plus className="w-4 h-4 mr-1.5" /> Добавить действие
           </DialogTrigger>
           <DialogContent className="bg-card border-border sm:max-w-md">
-            <DialogHeader><DialogTitle>New Action</DialogTitle></DialogHeader>
+            <DialogHeader><DialogTitle>Новое действие</DialogTitle></DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label>Action</Label>
+                <Label>Действие</Label>
                 <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Send 10 cold emails" className="bg-secondary border-border" />
               </div>
               <div className="space-y-2">
-                <Label>Category</Label>
+                <Label>Категория</Label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <Button
@@ -86,7 +86,7 @@ export default function DailyActionsPage() {
                   ))}
                 </div>
               </div>
-              <Button type="submit" className="w-full bg-primary text-primary-foreground">Add Action</Button>
+              <Button type="submit" className="w-full bg-primary text-primary-foreground">Добавить действие</Button>
             </form>
           </DialogContent>
         </Dialog>
@@ -99,7 +99,7 @@ export default function DailyActionsPage() {
             <CardContent className="pt-3 pb-3 px-4">
               <div className="flex items-center gap-1.5 mb-1">
                 <CheckSquare className="w-3 h-3 text-primary" />
-                <span className="text-[11px] text-muted-foreground">Progress</span>
+                <span className="text-[11px] text-muted-foreground">Прогресс</span>
               </div>
               <div className="text-2xl font-bold font-mono tabular-nums">
                 {completedCount}/{totalCount}
@@ -113,7 +113,7 @@ export default function DailyActionsPage() {
             <CardContent className="pt-3 pb-3 px-4">
               <div className="flex items-center gap-1.5 mb-1">
                 <Flame className="w-3 h-3 text-gold" />
-                <span className="text-[11px] text-muted-foreground">Completed</span>
+                <span className="text-[11px] text-muted-foreground">Выполнено</span>
               </div>
               <div className="text-2xl font-bold text-primary font-mono tabular-nums">{completedCount}</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">actions done</div>
@@ -125,7 +125,7 @@ export default function DailyActionsPage() {
             <CardContent className="pt-3 pb-3 px-4">
               <div className="flex items-center gap-1.5 mb-1">
                 <Clock className="w-3 h-3 text-muted-foreground" />
-                <span className="text-[11px] text-muted-foreground">Remaining</span>
+                <span className="text-[11px] text-muted-foreground">Осталось</span>
               </div>
               <div className="text-2xl font-bold text-muted-foreground font-mono tabular-nums">{totalCount - completedCount}</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">actions left</div>
@@ -136,7 +136,7 @@ export default function DailyActionsPage() {
 
       <Card className="glass-card border-border/50">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">Today&apos;s Actions</CardTitle>
+          <CardTitle className="text-sm font-medium">Сегодняшние действия</CardTitle>
         </CardHeader>
         <CardContent>
           {todayActions.length === 0 ? (
@@ -144,8 +144,8 @@ export default function DailyActionsPage() {
               <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-3">
                 <Inbox className="w-6 h-6 text-muted-foreground" />
               </div>
-              <p className="text-sm font-medium mb-1">No actions for today</p>
-              <p className="text-xs text-muted-foreground">Add actions to start your daily money routine</p>
+              <p className="text-sm font-medium mb-1">Нет действий на сегодня</p>
+              <p className="text-xs text-muted-foreground">Добавьте действия для начала</p>
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -197,8 +197,8 @@ export default function DailyActionsPage() {
       <ConfirmDialog
         open={!!deleteId}
         onOpenChange={() => setDeleteId(null)}
-        title="Delete action?"
-        description="This action cannot be undone."
+        title="Удалить действие?"
+        description="Это действие необратимо."
         onConfirm={() => {
           if (deleteId) removeDailyAction(deleteId);
           setDeleteId(null);
